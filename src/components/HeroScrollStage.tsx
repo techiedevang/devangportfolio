@@ -192,11 +192,25 @@ export default function HeroScrollStage() {
               </div>
             </>
           )}
+          {stagePhase === "outro" && (
+            <div className="mt-8 hidden flex-col items-center gap-3 md:flex">
+              <p className="max-w-md text-xs uppercase tracking-[0.22em] text-[#8a8a86] sm:text-sm">
+                AI · Full-Stack · Native Android Engineer
+              </p>
+              <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.34em] text-[#f2efe9]/85">
+                <span className="text-[#ff4d00]">Founder</span>
+                <span>·</span>
+                <span>Stratum Dev Studio</span>
+                <span>·</span>
+                <span>Est. 2026</span>
+              </div>
+            </div>
+          )}
         </motion.div>
 
-        {/* ═══ ACT 4 BOTTOM BAR (FOUNDER -> AI · FULL-STACK BELOW IT!) ═══ */}
+        {/* ═══ ACT 4 BOTTOM BAR (Mobile ONLY — Desktop shows lines right under VARSHNEY!) ═══ */}
         {stagePhase === "outro" && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-3 z-40 flex flex-col items-center gap-1.5 px-4 text-center md:bottom-5">
+          <div className="pointer-events-none absolute inset-x-0 bottom-3 z-40 flex flex-col items-center gap-1.5 px-4 text-center md:hidden">
             <span className="rounded-sm border border-[#f2efe9]/15 bg-[#070707]/95 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.2em] text-[#f2efe9] backdrop-blur-sm sm:text-[10px] sm:tracking-[0.34em]">
               <span className="text-[#ff4d00]">Founder</span>
               <span className="mx-1.5 text-[#f2efe9]/50">·</span>
