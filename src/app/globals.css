@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+:root,
+.dark {
+  --background: #070707;
+  --foreground: #f2efe9;
+  --card: #0e0e0e;
+  --card-foreground: #f2efe9;
+  --popover: #0e0e0e;
+  --popover-foreground: #f2efe9;
+  --primary: #ff4d00;
+  --primary-foreground: #070707;
+  --secondary: #141414;
+  --secondary-foreground: #f2efe9;
+  --muted: #1a1a1a;
+  --muted-foreground: #8a8a86;
+  --accent: #ff4d00;
+  --accent-foreground: #070707;
+  --destructive: #ef4444;
+  --border: rgba(242, 239, 233, 0.12);
+  --input: rgba(242, 239, 233, 0.14);
+  --ring: #ff4d00;
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body {
+    background-color: #070707;
+    color: #f2efe9;
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* Subtle 35mm film grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Outline / hollow kinetic display text */
+.text-stroke-ivory {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(242, 239, 233, 0.35);
+}
+
+.text-stroke-ember {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #ff4d00;
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 28s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 32s linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #070707;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(242, 239, 233, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff4d00;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+  }
+}
+
+/* Global scroll-UP calm mode: no entrance/3D transition jitter while scrolling upward */
+html[data-scroll-dir="up"] *,
+html[data-scroll-dir="up"] *::before,
+html[data-scroll-dir="up"] *::after {
+  transition-duration: 0ms !important;
+}
